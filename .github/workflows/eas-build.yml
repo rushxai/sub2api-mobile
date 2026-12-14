@@ -50,7 +50,7 @@ jobs:
 
       - name: Trigger EAS build and wait for completion
         run: |
-          eas whoami
+          eas project:init --account iflux --non-interactive
           eas build --non-interactive --wait --json --profile "${{ inputs.profile }}" --platform "${{ inputs.platform }}" > eas-build.json
 
       - name: Publish build links in workflow summary
